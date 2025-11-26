@@ -1,0 +1,9 @@
+altair>=5.0
+numpy>=1.26
+pandas>=2.0
+pydeck>=0.8
+pytz>=2023.3
+reportlab>=4.0
+requests>=2.31
+shapely>=2.0
+streamlit>=1.33
