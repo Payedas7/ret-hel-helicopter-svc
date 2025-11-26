@@ -17,19 +17,24 @@ The app automatically reads/writes `profiles.json` in the project root. This fil
 
 ## Local development
 
-1. Create a virtual environment (any tool works; below uses `python -m venv`).
+1. Clone the repo and enter it:
    ```bash
+   
+   git clone https://github.com/Payedas7/ret-hel-helicopter-svc.git
    cd ret-heli-helicopter-svc
+   ```
+2. Create a virtual environment (any tool works; below uses `python -m venv`):
+   ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -U pip
    pip install -r requirements.txt
    ```
-2. Run Streamlit:
+3. Run Streamlit:
    ```bash
    streamlit run app4.py
    ```
-3. Open the URL that Streamlit prints (defaults to http://localhost:8501) and start interacting with the UI. Make sure outbound HTTPS access is permitted so the app can reach Open-Meteo, Aviation Weather Center, and (optionally) AVWX APIs.
+4. Open the URL that Streamlit prints (defaults to http://localhost:8501) and start interacting with the UI. Make sure outbound HTTPS access is permitted so the app can reach Open-Meteo, Aviation Weather Center, and (optionally) AVWX APIs.
 
 ### Optional tokens
 
@@ -55,3 +60,24 @@ Streamlit binds to `0.0.0.0` and respects the `PORT` environment variable, so th
 - Hook up CI (GitHub Actions, GitLab CI, etc.) to lint and optionally run `streamlit test`.
 - Decide whether additional secrets management is needed (Streamlit Cloud, container secrets, etc.).
 - If this service will be embedded into a larger project, consider splitting reusable logic from the Streamlit UI into dedicated modules.
+
+## Git workflow cheat sheet
+
+```bash
+# show current worktree status
+git status
+
+# stage new or modified files
+git add path/to/file another/file
+
+# create a commit
+git commit -m "Describe the change"
+
+# push your branch
+git push origin main   # or your feature branch
+
+# pull the latest before new work
+git pull origin main
+```
+
+Swap `origin main` for the remote/branch combination your workflow uses (e.g., feature branches or PRs).
